@@ -1,0 +1,49 @@
+import os
+import time
+
+class User:
+     def __init__(self, first_name, last_name, age, email, status = 'inactive'):
+          self.first_name= first_name
+          self.last_name=last_name
+          self.age=age
+          self.email= email
+ 
+     def display_user(self):
+          print (f' your first name is {self.first_name}')
+          print (f'your last name is {self.last_name}')
+          print (f'your age is {self.age}')
+          print (f'your email is {self.email}')
+          
+def creat_user():
+     first_name =  input('enter you first name: ')
+     last_name= input('enter you last name: ')
+     age = int(input('enter you age name: '))
+     email= input('enter you email: ')
+     return User(first_name, last_name, age, email )
+
+users = []
+while True: 
+
+ print ('welcome to user managment')
+ print ('choose an action')
+ print ( '1- add new user, 2- displaying all, 3-Exit ')
+
+ choice= int(input ('enter your choice:' ))
+
+ if choice == 1:
+  new_user = creat_user()
+  users.append(new_user)
+  print ('user add successfully')
+
+ elif choice==2:
+      
+  if users == []:
+   print ('users not found')
+  else:
+    print('All users: ')
+    for user in users:
+       user.display_user()
+
+ elif choice ==3:
+  print('Exiting ....')
+  break

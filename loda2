@@ -1,0 +1,66 @@
+import random
+from turtle import Turtle, Screen
+
+window= Screen()
+window.bgcolor('black')
+window.setup(width=800, height=800)
+
+tom = Turtle ()
+tom.color('green')
+tom.shape('turtle')
+tom.speed('fastest')
+tom.pensize(2)
+
+
+def draw_circles():
+
+ for i in range(20):
+  tom.circle(50)
+  tom.left (360 / 20)
+
+  #الاول هنرسم مربع واحد 
+def draw_square(size):
+
+ for i in range(4):
+  tom.forward(size)
+  tom.left (90)
+
+  #بعدين هنرسم 20 مربع باستخدام الدالة الاولي اللي عملناها
+
+def draw_squares():
+  for i in range(20):
+   draw_square(50)
+   tom.left(360 /20)
+
+  #الاول هنرسم مثلث واحد 
+def draw_triangle(size):
+
+ for i in range(3):
+  tom.forward(size)
+  tom.left (120)
+
+  #بعدين هنرسم 20 مثلث باستخدام الدالة الاولي اللي عملناها
+
+def draw_triangles():
+ 
+
+ for i in range(20):
+  draw_triangle(70)
+  tom.left (360 / 20)
+
+tom.penup()
+tom.goto(180, 180)
+tom.pendown()
+draw_circles()
+
+tom.penup()
+tom.goto(0, 0)
+tom.pendown()
+draw_squares()
+
+tom.penup()
+tom.goto(-180, -180)
+tom.pendown()
+draw_triangles()
+
+window.exitonclick()
